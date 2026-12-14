@@ -129,5 +129,19 @@ $("#exportClients").onclick=()=>csv(read("rp_clients"));$("#exportWorkers").oncl
 $("#clearData").onclick=()=>{if(confirm("¿Seguro que deseas borrar todos los registros guardados en este navegador?")){localStorage.removeItem("rp_clients");localStorage.removeItem("rp_workers");renderAdmin();toast("Registros locales borrados.");}};
 renderAdmin();
 </script>
+ <!-- FORMULARIO DE SOLICITUDES -->
+<section id="solicitudes">
+  <h2>Solicita tu servicio en RESUELVE+</h2>
+
+  <iframe
+    src="https://docs.google.com/forms/d/e/1FAIpQLSdzjJa06ERuPnHBCLxIUa4p_6qMOB11n8pbf4eVMIGdWKpozw/viewform?embedded=true"
+    width="100%"
+    height="2019"
+    frameborder="0"
+    marginheight="0"
+    marginwidth="0">
+    Cargando…
+  </iframe>
+</section>
 </body></html>
-<iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdzjJa06ERuPnHBCLxIUa4p_6qMOB11n8pbf4eVMIGdWKpozw/viewform?embedded=true" width="640" height="2019" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
+
