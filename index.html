@@ -1,228 +1,550 @@
+
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="RESUELVE+ conecta hogares con profesionales independientes para reparaciones y mantenimiento.">
 <title>RESUELVE+ | Encuentra quien te ayude</title>
+
 <style>
-:root{--navy:#10243a;--blue:#1769aa;--cyan:#24b8b0;--ink:#1c2b39;--muted:#627487;--bg:#f4f7fa;--line:#e2e9ef;--white:#fff;--gold:#ffbd59}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-header{background:var(--navy);color:white;padding:16px 5%;display:flex;align-items:center;justify-content:space-between;gap:18px;position:sticky;top:0;z-index:5}
-.brand{font-size:1.35rem;font-weight:900;letter-spacing:.3px}.brand span{color:var(--cyan)}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#eaf3fa;text-decoration:none;font-size:.92rem}
-.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:750;cursor:pointer;background:var(--cyan);color:#062c36}.btn.secondary{background:white;color:var(--navy);border:1px solid var(--line)}.btn.dark{background:var(--navy);color:white}.btn.small{padding:8px 11px;font-size:.85rem}
-.hero{padding:66px 5% 58px;background:linear-gradient(120deg,#10243a 0%,#164e73 70%,#137f88 100%);color:white}
-.hero-inner{max-width:1120px;margin:auto;display:grid;grid-template-columns:1.25fr .75fr;gap:36px;align-items:center}
-.eyebrow{color:#8ee7df;font-size:.82rem;font-weight:800;letter-spacing:1.7px;text-transform:uppercase}
-h1{font-size:clamp(2.4rem,5vw,4.4rem);line-height:1.04;margin:12px 0 18px;letter-spacing:-1.8px}.hero p{font-size:1.1rem;color:#e0edf4;max-width:650px}
-.hero-card{background:white;color:var(--ink);border-radius:22px;padding:24px;box-shadow:0 18px 50px #061a2c55}
-.hero-card h3{margin:0 0 8px;font-size:1.2rem}.hero-card p{color:var(--muted);font-size:.92rem;margin:0 0 16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#eaf6f6;color:#126c70;padding:7px 10px;border-radius:99px;font-size:.82rem;font-weight:700}
-section{padding:54px 5%}.wrap{max-width:1120px;margin:auto}.section-head{max-width:700px;margin-bottom:26px}.section-head h2{font-size:2rem;line-height:1.15;margin:0 0 9px;color:var(--navy)}.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.service,.panel,.step,.trust{background:white;border:1px solid var(--line);border-radius:17px;padding:20px}
-.service .emoji{font-size:1.7rem}.service h3{margin:8px 0 5px;color:var(--navy)}.service p{margin:0;color:var(--muted);font-size:.92rem}
-.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.panel h3{margin:0 0 7px;color:var(--navy)}label{display:block;font-size:.88rem;font-weight:750;margin:13px 0 5px}
-input,select,textarea{width:100%;border:1px solid #ccd8e2;border-radius:10px;padding:12px;font:inherit;background:white;color:var(--ink)}
-textarea{min-height:92px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #24b8b033;border-color:var(--cyan)}
-.note{font-size:.82rem;color:var(--muted)}.form-actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.step b{display:inline-grid;place-items:center;width:32px;height:32px;background:#e4f7f5;color:#087b78;border-radius:50%;margin-bottom:8px}
-.band{background:#eaf2f7}.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-footer{background:var(--navy);color:#d8e6ef;padding:30px 5%}.footer-inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.admin{background:#fff7e8;border:1px solid #f0d6a9;border-radius:14px;padding:18px;margin-top:18px}.hidden{display:none!important}.records{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;font-size:.88rem}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);white-space:nowrap}th{color:var(--navy)}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--navy);color:white;padding:12px 18px;border-radius:12px;box-shadow:0 8px 30px #0003;display:none;z-index:10}
-@media(max-width:800px){.hero-inner,.two{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.steps,.trust-grid{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}}
-@media(max-width:520px){.grid,.steps,.trust-grid{grid-template-columns:1fr}nav{gap:12px}.hero{padding-top:42px}section{padding:40px 5%}}
-
-/* VENTANA FLOTANTE RESUELVE+ */
-.wa-widget {
-  position: fixed;
-  right: 22px;
-  bottom: 22px;
-  z-index: 99999;
-  font-family: Arial, sans-serif;
-}
-.wa-toggle {
-  background: #25D366;
-  color: white;
-  border: 0;
-  border-radius: 50px;
-  padding: 15px 20px;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0 4px 15px #0004;
-}
-.wa-chat {
-  display: none;
-  width: 310px;
-  margin-bottom: 12px;
-  background: white;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: 0 5px 25px #0004;
-}
-.wa-chat.open { display: block; }
-.wa-header {
-  background: #075E54;
-  color: white;
-  padding: 17px;
-  font-weight: bold;
-}
-.wa-body { padding: 18px; }
-.wa-message {
-  background: #e8f8ee;
-  padding: 13px;
-  border-radius: 12px;
-  margin-bottom: 15px;
-}
-.wa-send {
-  display: block;
-  background: #25D366;
-  color: white;
-  text-align: center;
-  padding: 13px;
-  border-radius: 9px;
-  text-decoration: none;
-  font-weight: bold;
+:root{
+--navy:#10243a;
+--blue:#1769aa;
+--cyan:#24b8b0;
+--ink:#1c2b39;
+--muted:#627487;
+--bg:#f4f7fa;
+--line:#e2e9ef;
+--white:#fff;
+--gold:#ffbd59;
 }
 
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:var(--ink);
+background:var(--bg);
+line-height:1.5;
+}
+
+header{
+background:var(--navy);
+color:white;
+padding:16px 5%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:18px;
+position:sticky;
+top:0;
+z-index:5;
+}
+
+.brand{font-size:1.35rem;font-weight:900}
+.brand span{color:var(--cyan)}
+
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none}
+
+.btn{
+border:0;
+border-radius:12px;
+padding:12px 17px;
+font-weight:750;
+cursor:pointer;
+background:var(--cyan);
+color:#062c36;
+text-decoration:none;
+display:inline-block;
+}
+
+.btn.secondary{background:white;color:var(--navy)}
+.btn.dark{background:var(--navy);color:white}
+.btn.small{padding:8px 11px;font-size:.85rem}
+
+.hero{
+padding:66px 5%;
+background:linear-gradient(120deg,#10243a,#164e73,#137f88);
+color:white;
+}
+
+.hero-inner{
+max-width:1120px;
+margin:auto;
+display:grid;
+grid-template-columns:1.25fr .75fr;
+gap:36px;
+align-items:center;
+}
+
+.eyebrow{
+color:#8ee7df;
+font-weight:800;
+letter-spacing:1.7px;
+}
+
+h1{
+font-size:clamp(2.4rem,5vw,4.4rem);
+line-height:1.04;
+}
+
+.hero p{font-size:1.1rem;color:#e0edf4}
+
+.hero-card{
+background:white;
+color:var(--ink);
+border-radius:22px;
+padding:24px;
+}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+background:#eaf6f6;
+color:#126c70;
+padding:7px 10px;
+border-radius:99px;
+}
+
+section{padding:54px 5%}
+.wrap{max-width:1120px;margin:auto}
+.section-head{max-width:700px;margin-bottom:26px}
+.section-head h2{color:var(--navy)}
+.muted{color:var(--muted)}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
+}
+
+.service,.panel,.step,.trust{
+background:white;
+border:1px solid var(--line);
+border-radius:17px;
+padding:20px;
+}
+
+.service h3{color:var(--navy)}
+.service p{color:var(--muted)}
+
+.two{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+label{
+display:block;
+font-weight:750;
+margin:13px 0 5px;
+}
+
+input,select,textarea{
+width:100%;
+border:1px solid #ccd8e2;
+border-radius:10px;
+padding:12px;
+font:inherit;
+}
+
+textarea{min-height:92px}
+
+.steps{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:13px;
+}
+
+.band{background:#eaf2f7}
+
+.trust-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+
+footer{
+background:var(--navy);
+color:#d8e6ef;
+padding:30px 5%;
+}
+
+.footer-inner{
+max-width:1120px;
+margin:auto;
+display:flex;
+justify-content:space-between;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.admin{
+background:#fff7e8;
+border:1px solid #f0d6a9;
+border-radius:14px;
+padding:18px;
+}
+
+.hidden{display:none!important}
+
+.toast{
+position:fixed;
+bottom:18px;
+left:50%;
+transform:translateX(-50%);
+background:var(--navy);
+color:white;
+padding:12px 18px;
+border-radius:12px;
+display:none;
+z-index:100000;
+}
+
+/* WHATSAPP FLOTANTE RESUELVE+ */
+
+.wa-widget{
+position:fixed;
+right:22px;
+bottom:22px;
+z-index:99999;
+font-family:Arial,sans-serif;
+}
+
+.wa-toggle{
+background:#25D366;
+color:white;
+border:0;
+border-radius:50px;
+padding:15px 20px;
+font-weight:bold;
+font-size:16px;
+cursor:pointer;
+box-shadow:0 4px 15px #0004;
+}
+
+.wa-chat{
+display:none;
+width:310px;
+max-width:calc(100vw - 35px);
+margin-bottom:12px;
+background:white;
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 5px 25px #0004;
+}
+
+.wa-chat.open{display:block}
+
+.wa-header{
+background:#075E54;
+color:white;
+padding:17px;
+font-weight:bold;
+}
+
+.wa-body{padding:18px}
+
+.wa-message{
+background:#e8f8ee;
+padding:13px;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+.wa-send{
+display:block;
+background:#25D366;
+color:white;
+text-align:center;
+padding:13px;
+border-radius:9px;
+text-decoration:none;
+font-weight:bold;
+}
+
+@media(max-width:800px){
+.hero-inner,.two{grid-template-columns:1fr}
+.grid{grid-template-columns:repeat(2,1fr)}
+.steps,.trust-grid{grid-template-columns:repeat(2,1fr)}
+header{align-items:flex-start;flex-direction:column}
+}
+
+@media(max-width:520px){
+.grid,.steps,.trust-grid{grid-template-columns:1fr}
+nav{gap:12px}
+.hero{padding-top:42px}
+section{padding:40px 5%}
+.wa-widget{right:14px;bottom:14px}
+}
 </style>
 </head>
-  <div class="wa-widget">
-  <div class="wa-chat" id="waChat">
-    <div class="wa-header">
-      RESUELVE+ | Atención al cliente
-    </div>
-    <div class="wa-body">
-      <div class="wa-message">
-        ¡Hola! 👋 Bienvenido a RESUELVE+.
-        ¿Qué servicio necesitas? Estamos
-        aquí para ayudarte.
-      </div>
-      <a class="wa-send"
-         href="https://wa.me/573168723344?text=Hola%2C%20quiero%20solicitar%20un%20servicio%20con%20RESUELVE%2B"
-         target="_blank"
-         rel="noopener noreferrer">
-        Iniciar conversación
-      </a>
-    </div>
-  </div>
 
-  <button class="wa-toggle"
-    onclick="document.getElementById('waChat').classList.toggle('open')">
-    WhatsApp 💬
-  </button>
-</div>
 <body>
+
 <header>
- <div class="brand">RESUELVE<span>+</span></div>
- <nav><a href="#servicios">Servicios</a><a href="#como-funciona">Cómo funciona</a><a href="#solicitar">Solicitar ayuda</a><a href="#trabajadores">Ofrecer servicios</a></nav>
+<div class="brand">RESUELVE<span>+</span></div>
+<nav>
+<a href="#servicios">Servicios</a>
+<a href="#como-funciona">Cómo funciona</a>
+<a href="#solicitar">Solicitar ayuda</a>
+<a href="#trabajadores">Ofrecer servicios</a>
+</nav>
 </header>
+
 <main>
+
 <section class="hero">
- <div class="hero-inner">
-  <div><div class="eyebrow">Soluciones para tu hogar</div><h1>Un problema.<br>Una solución.</h1>
-   <p>Te ayudamos a encontrar profesionales independientes para reparaciones y mantenimiento del hogar en Medellín y su área cercana.</p>
-   <div class="cta-row"><a class="btn" href="#solicitar">Necesito ayuda</a><a class="btn secondary" href="#trabajadores">Quiero ofrecer mis servicios</a></div>
-  </div>
-  <div class="hero-card"><h3>¿Qué necesitas resolver hoy?</h3><p>Cuéntanos qué pasó. Te ayudaremos a encontrar opciones de profesionales.</p><div class="chips"><span class="chip">Plomería</span><span class="chip">Electricidad</span><span class="chip">Pintura</span><span class="chip">Humedades</span><span class="chip">Mantenimiento</span><span class="chip">Reparaciones</span></div></div>
- </div>
-</section>
-<section id="servicios"><div class="wrap">
- <div class="section-head"><h2>Soluciones para tu hogar</h2><p class="muted">Comenzamos con servicios de mantenimiento y reparación. La disponibilidad se confirma según tu zona y el tipo de trabajo.</p></div>
- <div class="grid">
-  <article class="service"><div class="emoji">🚰</div><h3>Plomería</h3><p>Fugas, grifos, sanitarios, tuberías y mantenimiento.</p></article>
-  <article class="service"><div class="emoji">💡</div><h3>Electricidad</h3><p>Revisión de instalaciones, tomas, iluminación y averías.</p></article>
-  <article class="service"><div class="emoji">🧱</div><h3>Albañilería</h3><p>Resanes, enchapes, pequeñas reformas y reparaciones.</p></article>
-  <article class="service"><div class="emoji">🎨</div><h3>Pintura</h3><p>Pintura interior, fachadas y retoques.</p></article>
-  <article class="service"><div class="emoji">🏠</div><h3>Techos y humedades</h3><p>Inspección y reparación de filtraciones y cubiertas.</p></article>
-  <article class="service"><div class="emoji">🧰</div><h3>Mantenimiento general</h3><p>Instalaciones, ajustes y arreglos del hogar.</p></article>
- </div></div></section>
-<section class="band" id="como-funciona"><div class="wrap"><div class="section-head"><h2>Así de sencillo funciona</h2><p class="muted">Un proceso claro, con información y cotizaciones antes de contratar.</p></div>
- <div class="steps">
-  <div class="step"><b>1</b><h3>Cuéntanos</h3><p class="muted">Describe el problema y la ubicación general.</p></div>
-  <div class="step"><b>2</b><h3>Revisamos</h3><p class="muted">Validamos la solicitud y buscamos profesionales disponibles.</p></div>
-  <div class="step"><b>3</b><h3>Compara</h3><p class="muted">Recibe opciones y acuerda directamente el alcance y precio.</p></div>
-  <div class="step"><b>4</b><h3>Califica</h3><p class="muted">Cuéntanos cómo fue la experiencia.</p></div>
- </div></div></section>
-<section id="solicitar"><div class="wrap"><div class="section-head"><h2>Solicita una solución</h2><p class="muted">Este formulario registra tu solicitud en este dispositivo de demostración. El equipo debe confirmar disponibilidad antes de prometer un servicio.</p></div>
- <div class="two">
-  <form class="panel" id="clientForm"><h3>Formulario para clientes</h3>
-   <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdzjJa06ERuPnHBCLxIUa4p_6qMOB11n8pbf4eVMIGdWKpozw/viewform?embedded=true" width="640" height="2019" frameborder="0" marginheight="0" marginwidth="0">Cargando…</iframe>
-   
+<div class="hero-inner">
+<div>
+<div class="eyebrow">SOLUCIONES PARA TU HOGAR</div>
+<h1>Un problema.<br>Una solución.</h1>
+<p>Te ayudamos a encontrar profesionales independientes para reparaciones y mantenimiento del hogar en Medellín y su área cercana.</p>
+<div class="cta-row">
+<a class="btn" href="#solicitar">Necesito ayuda</a>
+<a class="btn secondary" href="#trabajadores">Quiero ofrecer mis servicios</a>
+</div>
+</div>
 
-  <div class="panel"><h3>¿Prefieres hablar directamente?</h3><p class="muted">Configura el número oficial de WhatsApp en el panel de administración para activar este canal. Mientras tanto, usa el formulario.</p>
-   <label>Qué recibirás</label><ul class="muted"><li>Confirmación de que recibimos tu solicitud.</li><li>Preguntas para entender el alcance.</li><li>Opciones de profesionales cuando haya disponibilidad.</li><li>Orientación para comparar cotizaciones.</li></ul>
-   <p class="note">RESUELVE+ es un intermediario de contacto en esta etapa. El cliente y el profesional deben acordar por escrito precio, materiales, tiempos y condiciones antes de iniciar.</p>
-  </div>
- </div></div></section>
-<section class="band" id="trabajadores"><div class="wrap"><div class="section-head"><h2>¿Eres profesional independiente?</h2><p class="muted">Registra tus habilidades para recibir oportunidades de trabajo. El registro no garantiza asignaciones ni ingresos.</p></div>
- <div class="two">
-  <form class="panel" id="workerForm"><h3>Registro de profesionales</h3>
-   <label>Nombre *</label><input name="name" required maxlength="80">
-   <label>Teléfono / WhatsApp *</label><input name="phone" required maxlength="30">
-   <label>Ciudad y zonas donde trabajas *</label><input name="location" required maxlength="120">
-   <label>Servicio principal *</label><select name="service" required><option value="">Selecciona</option><option>Plomería</option><option>Electricidad</option><option>Albañilería</option><option>Pintura</option><option>Techos y humedades</option><option>Mantenimiento general</option><option>Otro</option></select>
-   <label>Experiencia y habilidades *</label><textarea name="skills" required maxlength="1200" placeholder="Describe tu experiencia, herramientas y trabajos que realizas."></textarea>
-   <label>Referencias o portafolio (opcional)</label><input name="references" maxlength="300" placeholder="Referencias de clientes o enlace a trabajos">
-   <label><input style="width:auto" type="checkbox" required> Confirmo que la información es cierta y autorizo que me contacten por oportunidades. *</label>
-   <div class="form-actions"><button class="btn" type="submit">Registrar perfil</button></div>
-  </form>
-  <div class="panel"><h3>Cómo trabajamos con profesionales</h3><ol class="muted"><li>Revisamos los datos y referencias.</li><li>Confirmamos habilidades y zona de cobertura.</li><li>Compartimos oportunidades relevantes.</li><li>Cliente y profesional acuerdan el servicio.</li><li>Solicitamos evaluación al finalizar.</li></ol><p class="note">No se cobra por registrarse durante la etapa piloto. No pagues por adelantado para recibir una supuesta asignación.</p></div>
- </div></div></section>
-<section><div class="wrap"><div class="section-head"><h2>Confianza desde el primer contacto</h2><p class="muted">La seguridad y la transparencia son parte del servicio.</p></div>
- <div class="trust-grid"><div class="trust"><h3>Identidad y referencias</h3><p class="muted">Validamos datos básicos y referencias antes de recomendar a un profesional.</p></div><div class="trust"><h3>Cotizaciones claras</h3><p class="muted">El cliente debe conocer mano de obra, materiales, tiempos y condiciones.</p></div><div class="trust"><h3>Seguimiento</h3><p class="muted">Registramos comentarios e incidencias para mejorar la calidad.</p></div></div>
-</div></section>
-<section id="admin"><div class="wrap"><div class="admin"><h2 style="margin:0 0 6px">Panel interno del fundador</h2><p class="note">Modo de demostración local. Los registros quedan guardados únicamente en el navegador de este dispositivo; no se sincronizan con internet ni son una base de datos compartida.</p>
- <button class="btn dark" id="toggleAdmin">Abrir panel y configurar WhatsApp</button>
- <div id="adminPanel" class="hidden">
-  <label>Número oficial de WhatsApp (formato internacional, solo dígitos)</label><input id="waNumber" placeholder="Ej. 573001234567">
-  <button class="btn small" id="saveConfig">Guardar configuración</button>
-  <div class="records"><h3>Solicitudes de clientes</h3><div id="clientsTable"></div><h3>Profesionales registrados</h3><div id="workersTable"></div></div>
-  <div class="form-actions"><button class="btn small" id="exportClients">Exportar clientes CSV</button><button class="btn small" id="exportWorkers">Exportar profesionales CSV</button><button class="btn small secondary" id="clearData">Borrar registros locales</button></div>
- </div></div></div></section>
+<div class="hero-card">
+<h3>¿Qué necesitas resolver hoy?</h3>
+<p>Cuéntanos qué pasó. Te ayudaremos a encontrar opciones de profesionales.</p>
+<div class="chips">
+<span class="chip">Plomería</span>
+<span class="chip">Electricidad</span>
+<span class="chip">Pintura</span>
+<span class="chip">Humedades</span>
+<span class="chip">Mantenimiento</span>
+<span class="chip">Reparaciones</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="servicios">
+<div class="wrap">
+<div class="section-head">
+<h2>Soluciones para tu hogar</h2>
+<p class="muted">Servicios de mantenimiento y reparación para tu hogar.</p>
+</div>
+
+<div class="grid">
+<article class="service"><div>🚰</div><h3>Plomería</h3><p>Fugas, grifos, sanitarios y tuberías.</p></article>
+<article class="service"><div>💡</div><h3>Electricidad</h3><p>Instalaciones, iluminación y averías.</p></article>
+<article class="service"><div>🧱</div><h3>Albañilería</h3><p>Resanes, enchapes y reparaciones.</p></article>
+<article class="service"><div>🎨</div><h3>Pintura</h3><p>Pintura interior y fachadas.</p></article>
+<article class="service"><div>🏠</div><h3>Techos y humedades</h3><p>Filtraciones y cubiertas.</p></article>
+<article class="service"><div>🧰</div><h3>Mantenimiento general</h3><p>Instalaciones y arreglos del hogar.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="como-funciona">
+<div class="wrap">
+<div class="section-head">
+<h2>Así de sencillo funciona</h2>
+<p class="muted">Un proceso claro para encontrar soluciones.</p>
+</div>
+
+<div class="steps">
+<div class="step"><b>1</b><h3>Cuéntanos</h3><p>Describe el problema.</p></div>
+<div class="step"><b>2</b><h3>Revisamos</h3><p>Validamos tu solicitud.</p></div>
+<div class="step"><b>3</b><h3>Compara</h3><p>Recibe opciones y cotizaciones.</p></div>
+<div class="step"><b>4</b><h3>Califica</h3><p>Evalúa el servicio recibido.</p></div>
+</div>
+</div>
+</section>
+
+<section id="solicitar">
+<div class="wrap">
+<div class="section-head">
+<h2>Solicita una solución</h2>
+<p class="muted">Cuéntanos qué servicio necesitas.</p>
+</div>
+
+<div class="two">
+<div class="panel">
+<h3>Formulario para clientes</h3>
+<iframe
+src="https://docs.google.com/forms/d/e/1FAIpQLSdzjJa06ERuPnHBCLxIUa4p_6qMOB11n8pbf4eVMIGdWKpozw/viewform?embedded=true"
+width="100%"
+height="1000"
+frameborder="0">
+Cargando…
+</iframe>
+</div>
+
+<div class="panel">
+<h3>¿Prefieres hablar directamente?</h3>
+<p class="muted">Escríbenos por WhatsApp usando el botón verde flotante.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="trabajadores">
+<div class="wrap">
+<div class="section-head">
+<h2>¿Eres profesional independiente?</h2>
+<p class="muted">Registra tus habilidades para recibir oportunidades.</p>
+</div>
+
+<div class="two">
+<form class="panel" id="workerForm">
+<h3>Registro de profesionales</h3>
+
+<label>Nombre *</label>
+<input name="name" required>
+
+<label>Teléfono / WhatsApp *</label>
+<input name="phone" required>
+
+<label>Ciudad y zonas donde trabajas *</label>
+<input name="location" required>
+
+<label>Servicio principal *</label>
+<select name="service" required>
+<option value="">Selecciona</option>
+<option>Plomería</option>
+<option>Electricidad</option>
+<option>Albañilería</option>
+<option>Pintura</option>
+<option>Techos y humedades</option>
+<option>Mantenimiento general</option>
+<option>Otro</option>
+</select>
+
+<label>Experiencia y habilidades *</label>
+<textarea name="skills" required></textarea>
+
+<label>Referencias o portafolio</label>
+<input name="references">
+
+<button class="btn" type="submit">Registrar perfil</button>
+</form>
+
+<div class="panel">
+<h3>Cómo trabajamos con profesionales</h3>
+<p>Revisamos los datos, confirmamos habilidades y compartimos oportunidades relevantes.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap">
+<h2>Confianza desde el primer contacto</h2>
+<div class="trust-grid">
+<div class="trust"><h3>Identidad y referencias</h3><p>Validamos datos básicos.</p></div>
+<div class="trust"><h3>Cotizaciones claras</h3><p>Precios, materiales y tiempos.</p></div>
+<div class="trust"><h3>Seguimiento</h3><p>Registramos comentarios.</p></div>
+</div>
+</div>
+</section>
+
+<section id="admin">
+<div class="wrap">
+<div class="admin">
+<h2>Panel interno del fundador</h2>
+<button class="btn dark" id="toggleAdmin">Abrir panel</button>
+<div id="adminPanel" class="hidden">
+<label>Número oficial de WhatsApp</label>
+<input id="waNumber" value="573168723344">
+<button class="btn small" id="saveConfig">Guardar configuración</button>
+</div>
+</div>
+</div>
+</section>
+
 </main>
-<footer><div class="footer-inner"><div><div class="brand">RESUELVE<span>+</span></div><div>Un problema. Una solución.</div></div><div><b>Piloto inicial</b><br>Medellín, Colombia<br><span class="note" style="color:#b9cbd8">La expansión a otras ciudades se habilitará por etapas.</span></div><div class="note" style="color:#b9cbd8">© <span id="year"></span> RESUELVE+. Marca en etapa de validación.</div></div></footer>
+
+<footer>
+<div class="footer-inner">
+<div>
+<div class="brand">RESUELVE<span>+</span></div>
+<div>Un problema. Una solución.</div>
+</div>
+<div>Medellín, Colombia</div>
+<div>© <span id="year"></span> RESUELVE+.</div>
+</div>
+</footer>
+
 <div class="toast" id="toast"></div>
-<script>
-const $=s=>document.querySelector(s);
-const read=k=>JSON.parse(localStorage.getItem(k)||"[]");
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-function toast(t){const el=$("#toast");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",3200)}
-function submitForm(form,key){form.addEventListener("submit",e=>{e.preventDefault();const data=Object.fromEntries(new FormData(form).entries());data.createdAt=new Date().toISOString();data.status="Nuevo";const arr=read(key);arr.push(data);save(key,arr);form.reset();toast("Registro guardado en este dispositivo.");renderAdmin();});}
-submitForm($("#clientForm"),"rp_clients");submitForm($("#workerForm"),"rp_workers");
-$("#year").textContent=new Date().getFullYear();
-$("#toggleAdmin").onclick=()=>{$("#adminPanel").classList.toggle("hidden");renderAdmin();};
-$("#saveConfig").onclick=()=>{localStorage.setItem("rp_wa",$("#waNumber").value.replace(/\D/g,""));toast("Configuración guardada localmente.");};
-function table(items,fields){if(!items.length)return '<p class="note">Todavía no hay registros.</p>';return '<table><thead><tr>'+fields.map(x=>'<th>'+x[1]+'</th>').join("")+'</tr></thead><tbody>'+items.map(o=>'<tr>'+fields.map(x=>'<td>'+String(o[x[0]]||"—").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))+'</td>').join("")+'</tr>').join("")+'</tbody></table>';}
-function renderAdmin(){$("#waNumber").value=localStorage.getItem("rp_wa")||"";$("#clientsTable").innerHTML=table(read("rp_clients"),[["createdAt","Fecha"],["name","Nombre"],["phone","Teléfono"],["location","Zona"],["service","Servicio"],["urgency","Urgencia"],["status","Estado"]]);$("#workersTable").innerHTML=table(read("rp_workers"),[["createdAt","Fecha"],["name","Nombre"],["phone","Teléfono"],["location","Zona"],["service","Servicio"],["skills","Experiencia"]]);}
-function csv(items){if(!items.length){toast("No hay registros para exportar.");return;}const keys=[...new Set(items.flatMap(Object.keys))];const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';const content=[keys.map(q).join(","),...items.map(o=>keys.map(k=>q(o[k])).join(","))].join("\r\n");const blob=new Blob(["\ufeff"+content],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="resuelve_registros.csv";a.click();URL.revokeObjectURL(a.href);}
-$("#exportClients").onclick=()=>csv(read("rp_clients"));$("#exportWorkers").onclick=()=>csv(read("rp_workers"));
-$("#clearData").onclick=()=>{if(confirm("¿Seguro que deseas borrar todos los registros guardados en este navegador?")){localStorage.removeItem("rp_clients");localStorage.removeItem("rp_workers");renderAdmin();toast("Registros locales borrados.");}};
-renderAdmin();
-</script>
- <!-- FORMULARIO DE SOLICITUDES -->
-<section id="solicitudes">
-  <h2>Solicita tu servicio en RESUELVE+</h2>
 
-  <iframe
-    src="https://docs.google.com/forms/d/e/1FAIpQLSdzjJa06ERuPnHBCLxIUa4p_6qMOB11n8pbf4eVMIGdWKpozw/viewform?embedded=true"
-    width="100%"
-    height="2019"
-    frameborder="0"
-    marginheight="0"
-    marginwidth="0">
-    Cargando…
-  </iframe>
-</section>
+<!-- VENTANITA FLOTANTE WHATSAPP -->
 
-<!-- Botón de contacto directo por WhatsApp -->
-<a class="whatsapp-float"
-   href="https://wa.me/573168723344?text=Hola%2C%20quiero%20solicitar%20un%20servicio%20con%20RESUELVE%2B"
-   target="_blank"
-   rel="noopener noreferrer"
-   aria-label="Contactar a RESUELVE+ por WhatsApp">
-  WhatsApp · Escríbenos
+<div class="wa-widget">
+
+<div class="wa-chat" id="waChat">
+
+<div class="wa-header">
+RESUELVE+ | Atención al cliente
+</div>
+
+<div class="wa-body">
+
+<div class="wa-message">
+¡Hola! 👋 Bienvenido a RESUELVE+.
+¿Qué servicio necesitas? Estamos aquí para ayudarte.
+</div>
+
+<a class="wa-send"
+href="https://wa.me/573168723344?text=Hola%2C%20quiero%20solicitar%20un%20servicio%20con%20RESUELVE%2B"
+target="_blank"
+rel="noopener noreferrer">
+Iniciar conversación
 </a>
 
-</body></html>
+</div>
+</div>
 
+<button class="wa-toggle"
+onclick="document.getElementById('waChat').classList.toggle('open')">
+WhatsApp 💬
+</button>
+
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+
+const read=k=>JSON.parse(localStorage.getItem(k)||"[]");
+
+function toast(t){
+const el=$("#toast");
+el.textContent=t;
+el.style.display="block";
+setTimeout(()=>el.style.display="none",3200);
+}
+
+function submitForm(form,key){
+form.addEventListener("submit",e=>{
+e.preventDefault();
+const data=Object.fromEntries(new FormData(form).entries());
+data.createdAt=new Date().toISOString();
+const arr=read(key);
+arr.push(data);
+localStorage.setItem(key,JSON.stringify(arr));
+form.reset();
+toast("Registro guardado en este dispositivo.");
+});
+}
+
+submitForm($("#workerForm"),"rp_workers");
+
+$("#year").textContent=new Date().getFullYear();
+
+$("#toggleAdmin").onclick=()=>{
+$("#adminPanel").classList.toggle("hidden");
+};
+
+$("#saveConfig").onclick=()=>{
+localStorage.setItem("rp_wa",$("#waNumber").value.replace(/\D/g,""));
+toast("Configuración guardada localmente.");
+};
+</script>
+
+</body>
+</html>
